@@ -1,0 +1,49 @@
+# Builds BolBahi and publishes it to GitHub Pages (HTTPS, which the microphone needs).
+# Android-friendly: if you upload bolbahi.zip to the repository root, the first step unpacks it for you.
+name: BolBahi - build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # only used to unpack bolbahi.zip
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack bolbahi.zip (only if it was uploaded)
+        run: |
+          if [ -f bolbahi.zip ]; then
+            unzip -o bolbahi.zip -x '.github/*'   # never overwrite the workflow that is running
+            rm bolbahi.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git diff --cached --quiet || git commit -m "Add BolBahi project files"
+            git push
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
