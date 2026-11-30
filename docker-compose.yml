@@ -1,0 +1,10 @@
+# One command:  docker compose up --build
+# Then open:    http://localhost:8080
+services:
+  bolbahi:
+    build: .
+    image: bolbahi:latest
+    container_name: bolbahi
+    ports:
+      - "8080:80"
+    restart: unless-stopped

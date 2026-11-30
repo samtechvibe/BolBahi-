@@ -1,0 +1,17 @@
+# dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# secrets & local config (BolBahi needs none, this is a safety net)
+.env
+.env.*
+*.local
+
+# logs & OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+.idea/
+.vscode/
+coverage/

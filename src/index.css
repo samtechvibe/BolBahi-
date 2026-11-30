@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-white text-slate-800 antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  button { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid theme('colors.emerald.500'); outline-offset: 2px; }
+  ::selection { background: theme('colors.emerald.200'); }
+}
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
